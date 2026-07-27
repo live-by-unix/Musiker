@@ -1,0 +1,72 @@
+{
+  "name": "musiker",
+  "displayName": "Musiker",
+  "description": "Music player for VS Code with Spotify, Apple Music, and local MP3 support",
+  "version": "1.0.0",
+  "publisher": "live-by-unix",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/live-by-unix/musiker"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "musiker.togglePlayPause",
+        "title": "Toggle Play/Pause"
+      },
+      {
+        "command": "musiker.openTrackSync",
+        "title": "Open Track Sync Panel"
+      },
+      {
+        "command": "musiker.openPlaybackPanel",
+        "title": "Open Playback Panel"
+      },
+      {
+        "command": "musiker.nextTrack",
+        "title": "Next Track"
+      },
+      {
+        "command": "musiker.previousTrack",
+        "title": "Previous Track"
+      },
+      {
+        "command": "musiker.toggleShuffle",
+        "title": "Toggle Shuffle"
+      },
+      {
+        "command": "musiker.toggleLoop",
+        "title": "Toggle Loop"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.0",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4",
+    "@vscode/vsce": "^2.19.0"
+  },
+  "dependencies": {}
+}
